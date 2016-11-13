@@ -68,3 +68,41 @@ Möglichkeit, die Anwendung zu bedienen.
 Die Anwendung soll auf jedem beliebigen Desktoprechner des Computerlabors der DHBW
 Mannheim lauffähig sein. Voraussetzung ist dabei, dass sie entsprechend der mitgelieferten
 Importanleitung installiert wurde. 
+
+### 3. Produktübersicht
+Das folgende Anwendungsfalldiagramm (Abbildung 1) stellt die Funktionen sowie Akteure der Anwendung dar. 
+![Picture](http://i.imgur.com/5DAuG4Z.png)
+Es gibt in dem System „4 gewinnt“ drei Akteure – den User, den Agenten sowie den Server. Da hier lediglich die eigens entwickelte Anwendung dargestellt wird, ist der gegnerische Agent nicht aufgeführt. 
+Für eine weitere Übersichtlichkeit wurden ebenfalls die Datenbank sowie die graphische Oberfläche als Akteure nicht aufgeführt.
+
+### 4. Produktfunktion
+Es ist anzumerken, dass der Server bereits implementiert wurde und über eine der beiden Schnittstellen kontaktiert wird. Sämtliche Funktionen des Servers sind demnach bereits vor-handen und sollen daher an dieser Stelle keine weitere Erwähnung finden. 
+
+### 4.1. Benutzerfunktionen
+/F100/ 
+Geschäftsprozess: 		Konfiguration des Spiels
+Vorbedingung: 		Anwendung ist auf dem Rechner installiert und gestartet 
+Nachbedingung Erfolg: 	User kann das Spiel starten 
+Nachbedingung Fehlschlag:	User kann das Spiel nicht starten 
+Akteure:			User
+Auslösendes Ereignis:		Anwendung wurde gestartet 
+Beschreibung: 		Eingabe der Zugzeit in das entsprechende Eingabefenster
+
+/F110/
+Geschäftsprozess: 		Spiel starten
+Vorbedingung: 		Das Spiel ist konfiguriert (/F100/)
+Nachbedingung Erfolg: 	Warten auf die Zugfreigabe durch den Server 
+Nachbedingung Fehlschlag:	Spiel startet nicht 
+Akteure:			User
+Auslösendes Ereignis:		User drückt auf „Spiel starten“ 
+Beschreibung: 		User drückt auf „Spiel starten“, Agent wartet auf Spielfreigabe 				durch den Server  
+
+/F120/
+Geschäftsprozess: 		Daten anzeigen
+Vorbedingung: 		Der Agent hat bereits Spiele gespielt (/F110/) 
+Nachbedingung Erfolg: 	gewünschte Daten werden angezeigt 
+Nachbedingung Fehlschlag:	es werden keine Daten angezeigt 
+Akteure:			User, Datenbank
+Auslösendes Ereignis:		User gibt an, welches vergangene Spiel er nachverfolgen will
+Beschreibung: 		User gibt ein, welches Spiel er nachverfolgen will, Suche in der 				Datenbank, Datenbankabfrage wird auf der graphischen Ober-				fläche dargestellt  
+
