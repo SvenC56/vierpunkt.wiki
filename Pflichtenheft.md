@@ -209,7 +209,7 @@ Der Hauptbildschirm inkorporiert zusätzlich ein Menüband mit Reitern, in denen
 * Der Agent darf den ordnungsgemäßen Serverbetrieb sowie den Betrieb des gegneri-schen Agenten nicht beeinträchtigen/beeinflussen.
 * Der Agent soll auf den Plattformen Windows sowie Mac OS laufen 
 
-### 10. Nichtfunktionale Anforderungen
+### 10. Technische Produktumgebung 
 ### 10.1. Software 
 * Betriebssystem Windows (ab Windows 7) oder Mac OS (ab Mac OS X)
 * Laufzeitumgebung ab Java SE 7 (dementsprechend mit laufendem JavaFx-Framework)
@@ -224,3 +224,92 @@ Der Hauptbildschirm inkorporiert zusätzlich ein Menüband mit Reitern, in denen
 
 ### 10.4. Produktschnittstellen
 Es existieren keine Produktschnittstellen. 
+
+### 11. Spezielle Anforderungen an die Entwicklungsumgebung 
+
+### 11.1. Software
+* Betriebssystem Windows (ab Windows 7) oder Mac OS (ab Mac OS X)
+* Laufzeitumgebung ab Java SE 7 (dementsprechend mit laufendem JavaFx-Framework)
+* Datenbank HSQLDB (Version 2.3.4)
+* Eclipse Neon
+* Zum Editieren und Überprüfen der erzeugten ASCII-Text-Dateien durch Kommunika-tion über die Datei-Schnittstelle ist der Windows-Editor ausreichend. 
+
+### 11.2. Hardware
+siehe 10.2 Hardware
+
+### 11.3. Orgware
+Siehe 10.3 Orgware
+
+### 11.4. Entwicklungsschnittstellen
+keine
+
+### 12. Ergänzungen
+Die Anwendung soll zunächst in einer Basisversion erscheinen, die die hier spezifizierten Funktionen bedient. 
+Weitere Erweiterungen wie eine englische Sprachausgabe könnten in Version 2 inkorporiert werden.
+
+Um die Anzeige bereits gespielter Spiele ausreichend nachvollziehen zu können, wird die Applikation zusammen mit Testdaten dreier Spiele ausgeliefert. 
+
+### 13. Testfälle
+Um eine qualitativ hochwertige Anwendung abliefern zu können, sind folgende Testfälle vor Abgabe zu realisieren: 
+* /T010/ Der Agent spielt ein Spiel gegen einen anderen Agenten (/F110/, /F200/, /F210/, /F220/, /F230/, /F240/)
+* /T020/ Der User verfolgt die Züge eines beliebigen vergangenen Spiels (/F120/, /F240/)
+* /T030/ Der User lässt sich alle gespielten Spiele anzeigen (/F120/)
+* /T040/ Der Server stürzt während des Spiels ab
+* /T050/ Das Spiel wird vorzeitig abgebrochen 
+* /T060/ Der User ändert das Thema der graphischen Oberfläche (/F130/)
+* /T070/ Ein abgebrochenes Spiel wird nachverfolgt (/F120/, /F240/)
+* /T080/ Die Schnittstelle wird zwischen den Sätzen gewechselt (/F210/, /F220/)
+* /T090/ Es wird ein ganzes Spiel (alle drei Sätze) gespielt (/F110/, /F200/, /F210/, F220/, /F230/, /F240/)
+
+### 14. Glossar
+Agent: 
+* Anwendung, die autonom als Spieler am Spiel „4 gewinnt“ teilnimmt 
+* Berechnet die Züge eigenständig und teilt sie dem Server mit 
+
+Datei-Schnittstelle:
+* Kommunikation von Server und Agent über Dateien auf der Basis von Streams
+* Der Zug des Agenten wird in einem definierten Pfad als Textdatei abgelegt 
+
+Hauptseite: 
+* Wird nach Start des Agenten angezeigt
+* Erlaubt die Konfiguration sowie das Starten des Spiels
+* Auf der Hauptseite lässt sich das Spiel anhand eines Spielfelds verfolgen 
+
+HSQLDB:
+* Hyper Structured Query Language Database
+* Freie und vollständig in Java programmierte relationale SQL-Datenbank 
+* HSQL lässt sich als eingebettetes Datenbanksystem in andere Applikationen integrie-ren 
+
+Pusher-Schnittstelle:
+* Kommunikation von Server und Agent über Events auf der Basis von WebSockets
+
+Satz:
+* Ein Agent spielt gegen einen anderen Agenten über den Server. 
+* Der Sieger erhält einen Punkt. 
+* Gibt es keinen eindeutigen Sieger, ermittelt der Server einen Sieger per Zufall 
+
+Spiel:
+* Das Spiel heißt „4 gewinnt“
+* Ein Spiel setzt sich aus drei Sätzen zusammen 
+* Es gibt einen Hinsatz, den Spieler O beginnt, einen Rücksatz, der von Spieler X begon-nen wird sowie einen Zufallssatz, in dem der beginnende Spieler zufällig ausgewählt wird 
+
+Spielfeld:
+* Das Spielfeld setzt sich aus 7 Spalten und 6 Zeilen zusammen und bietet einen Rah-men, in dem die Spielsteine platziert werden können 
+
+
+Spielstand:
+* Angabe der jeweils gewonnenen Punkte im aktuellen Spiel (jeder gewonnene Satz gibt einen Punkt)
+* z. B. 1:2, 0:2 etc.
+
+Thema:
+* Beschreibt das Aussehen und die stilistische Gestaltung der graphischen Oberfläche
+* Lässt sich über das Menüband der Hauptseite ändern
+
+Zugzeit:
+* Zeit, die der Server nach einem Zug eines Agenten wartet
+* Datei-Schnittstelle: Nach dem Ablauf der Zugzeit prüft der Server, ob die Textdatei im spezifischen Pfad beschrieben wurde. 
+* Push-Schnittstelle: Der Server wartet bis zum Ablauf der Zugzeit und prüft dann, ob er ein Event vom Client empfangen hat. 
+
+### 15. Referenzen
+* Balzert, H. (2000): Lehrbuch der Software-Technik, Software-Entwicklung.(2. Aufl.), Spektrum Akademischer Verlag.
+* Lauterbach, M. (2015): Anforderungsbeschreibung Auftrag zum Bau eines Anwendungssys-tems in Form eines Software-Agenten (Version V6.00), DHBW Mannheim. 
