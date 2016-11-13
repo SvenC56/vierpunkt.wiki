@@ -49,8 +49,7 @@ werden, das Spiel allerdings fortgeführt werden kann.
 ### 1.3 Abgrenzungskriterien
 * Das Spiel ist vorerst nur in deutscher Sprache erhältlich
 * Eine Steuerung über die Konsole ist nicht vorgesehen
-* Die Kommunikation zwischen beiden Mitspielern findet nicht direkt, sondern immer
-nur über den Server statt 
+* Die Kommunikation zwischen beiden Mitspielern findet nicht direkt, sondern immer nur über den Server statt 
 ### 2. Produkteinsatz
 Das Produkt dient zum autonomen Spiel des Spiels „4 gewinnt“ gegen andere Mitspieler. 
 ### 2.1. Anwendungsbereich
