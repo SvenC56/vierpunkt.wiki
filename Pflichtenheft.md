@@ -80,29 +80,29 @@ Es ist anzumerken, dass der Server bereits implementiert wurde und über eine de
 
 ### 4.1. Benutzerfunktionen
 /F100/ 
-Geschäftsprozess: 		Konfiguration des Spiels
-Vorbedingung: 		Anwendung ist auf dem Rechner installiert und gestartet 
-Nachbedingung Erfolg: 	User kann das Spiel starten 
-Nachbedingung Fehlschlag:	User kann das Spiel nicht starten 
-Akteure:			User
-Auslösendes Ereignis:		Anwendung wurde gestartet 
-Beschreibung: 		Eingabe der Zugzeit in das entsprechende Eingabefenster
+* Geschäftsprozess: 		Konfiguration des Spiels
+* Vorbedingung: 		Anwendung ist auf dem Rechner installiert und gestartet 
+* Nachbedingung Erfolg: 	User kann das Spiel starten 
+* Nachbedingung Fehlschlag:	User kann das Spiel nicht starten 
+* Akteure:			User
+* Auslösendes Ereignis:		Anwendung wurde gestartet 
+* Beschreibung: 		Eingabe der Zugzeit in das entsprechende Eingabefenster
 
 /F110/
-Geschäftsprozess: 		Spiel starten
-Vorbedingung: 		Das Spiel ist konfiguriert (/F100/)
-Nachbedingung Erfolg: 	Warten auf die Zugfreigabe durch den Server 
-Nachbedingung Fehlschlag:	Spiel startet nicht 
-Akteure:			User
-Auslösendes Ereignis:		User drückt auf „Spiel starten“ 
-Beschreibung: 		User drückt auf „Spiel starten“, Agent wartet auf Spielfreigabe 				durch den Server  
+* Geschäftsprozess: 		Spiel starten
+* Vorbedingung: 		Das Spiel ist konfiguriert (/F100/)
+* Nachbedingung Erfolg: 	Warten auf die Zugfreigabe durch den Server 
+* Nachbedingung Fehlschlag:	Spiel startet nicht 
+* Akteure:			User
+* Auslösendes Ereignis:		User drückt auf „Spiel starten“ 
+* Beschreibung: 		User drückt auf „Spiel starten“, Agent wartet auf Spielfreigabe 				durch den Server  
 
 /F120/
-Geschäftsprozess: 		Daten anzeigen
-Vorbedingung: 		Der Agent hat bereits Spiele gespielt (/F110/) 
-Nachbedingung Erfolg: 	gewünschte Daten werden angezeigt 
-Nachbedingung Fehlschlag:	es werden keine Daten angezeigt 
-Akteure:			User, Datenbank
-Auslösendes Ereignis:		User gibt an, welches vergangene Spiel er nachverfolgen will
-Beschreibung: 		User gibt ein, welches Spiel er nachverfolgen will, Suche in der 				Datenbank, Datenbankabfrage wird auf der graphischen Ober-				fläche dargestellt  
+* Geschäftsprozess: 		Daten anzeigen
+* Vorbedingung: 		Der Agent hat bereits Spiele gespielt (/F110/) 
+* Nachbedingung Erfolg: 	gewünschte Daten werden angezeigt 
+* Nachbedingung Fehlschlag:	es werden keine Daten angezeigt 
+* Akteure:			User, Datenbank
+* Auslösendes Ereignis:		User gibt an, welches vergangene Spiel er nachverfolgen will
+* Beschreibung: 		User gibt ein, welches Spiel er nachverfolgen will, Suche in der Datenbank, Datenbankabfrage wird auf der graphischen Oberfläche dargestellt  
 
