@@ -7,7 +7,7 @@ Die Spielzüge des Agenten sowie des Gegners sollen über ein graphisches Spielf
 werden können. Spielzüge sowie Punkte sollen automatisch in einer Datenbank abgelegt
 werden und können durch den User beliebig aufgerufen und angezeigt werden. 
 ### Musskriterien 
-Agent:
+### Agent:
 * Der Agent muss eigenständig ohne Userinteraktion das Spiel „4 gewinnt“ spielen
 können
 * Die Programmierung ist durch Java SE 8 und JavaFX zu realisieren
@@ -22,14 +22,14 @@ kommunizieren können
 * Der Agent muss auf die Zugfreigabe durch den Server warten
 * Der nächste Zug des Agenten ist autonom durch diesen zu berechnen und an den
 Server über die entsprechende Schnittstelle zu übermitteln 
-Spiel:
+### Spiel:
 * Es muss ein fehlerfreier Ablauf eines Satzes eines Spiels gespielt werden können
-Graphische Oberfläche:
+### Graphische Oberfläche:
 * Es ist eine graphische Oberfläche zu gestalten, die den Satzstatus, den Spielstand sowie
 das Spielfeld anzeigt 
 * Auf der graphischen Oberfläche sollen alle Züge des aktuellen Satzes dargestellt werden
 
-Datenhaltung:
+### Datenhaltung:
 * In der Datenbank HSQLDB sind die Daten Gegner, Startspieler, Sieger, Punkte, Spiele,
 Sätze und Züge kontinuierlich zu speichern
 * Es müssen drei Abfragevarianten implementiert werden, die eine Nachverfolgung des
