@@ -163,3 +163,64 @@ Es ist anzumerken, dass der Server bereits implementiert wurde und über eine de
 * Auslösendes Ereignis:		Agent sendet Zug an den Server bzw. Agent empfängt gegnerischen Zug durch den Server oder Daten eines vergangenen Spiels werden aufgerufen   
 * Beschreibung: 		Spielsteine werden an der korrekten Position im graphischen 
 				Spielfeld angezeigt 
+
+### 5. Produktdaten 
+Es sind folgende Daten persistent zu speichern: 
+
+/D10/ Spieldaten 
+Spiel-ID, Spieler1, Spieler2, Gewinner
+
+/D20/ Satzdaten 
+Satz-ID, Satznummer, Spiel-ID, Punktestand 
+
+/D30/ Zugdaten 
+Zug-ID, Satz-ID, Spieler, Zeile, Spalte
+
+### 6. Produktleistung
+/L10/ 	Die Zugzeit des Agenten auf den Gegnerzug darf maximal 2 Sekunden betra-gen, kann aber niedriger bis auf 0,5 Sekunden eingestellt werden.
+
+/L20/	Das Laden vorangegangener Spiele darf nicht länger als 20 Sekunden dauern
+
+/L30/	Die Startkonfiguration darf nicht länger als eine Minute dauern, da sonst die Userfreundlichkeit signifikant leidet.
+
+/L40/	Es müssen 0,3 Sekunden zwischen den Zugriffen des Agenten auf den Kontakt-pfad liegen 
+
+### 7. Qualitätsanforderungen
+![Grafik](http://i.imgur.com/rHnywHK.png)
+
+### 8. Benutzeroberfläche
+An dieser Stelle sei ein erster Oberflächenprototyp mit zugehöriger Dialogstruktur darge-stellt.
+
+### 8.1. Dialogstruktur 
+Im Folgenden wird die grobe Dialogstruktur einer fehlerfreien bzw. konfliktfreien Benutzung
+des Systems gezeigt. 
+![Grafik](http://i.imgur.com/ul9zJw8.png)
+Die Hauptseite ist dabei die Seite, die nach Start des Agenten angezeigt wird. Auf der Haupt-seite ist es dem User möglich das Spiel zu konfigurieren sowie ein Spiel zu starten. Er kann außerdem aus einer Menge von vier verschiedenen graphischen Oberflächen wählen. Es ist zudem möglich das Spiel in Echtzeit auf der graphischen Oberfläche anhand des dargestell-ten Spielfelds zu verfolgen. Ferner kann sich der User eine Liste der vergangenen Spiele an-zeigen lassen und anschließend die Spielzüge eines dieser vergangenen Spiele nachverfol-gen. 
+
+### 8.2. Bildschirmlayout 
+Es soll ein erster Prototyp der Benutzeroberfläche dargestellt werden, in dem sich die in Ka-pitel 8.1 erwähnte Dialogstruktur wiederspiegelt. 
+Der Hauptbildschirm ist durch Abbildung 3 dargestellt. Neben dem angezeigten Spielfeld können hier erste Konfigurationen durchgeführt werden. Es werden zudem der Spielstand sowie der Satzstatus angezeigt. Auf dem Spielfeld ist anschließend in Echtzeit das Setzen der Chips zu verfolgen. 
+![Grafik](http://i.imgur.com/JiA2cds.png)
+Der Hauptbildschirm inkorporiert zusätzlich ein Menüband mit Reitern, in denen weitere Funktionen eingebettet sind (Abbildung 4-5). Unter dem Reiter „Themen“ lässt sich dabei die graphische Oberfläche des Spielfeldes anpassen, während der Reiter „Optionen“ die Mög-lichkeit ein neues Spiel zu starten sowie bereits gespielte Spiele nachzuverfolgen bietet.
+![](http://i.imgur.com/EMNk9N7.png)
+
+### 9. Nichtfunktionale Anforderungen
+* Das Regelwerk des Spiels „4 gewinnt“ ist zu beachten 
+* Der Agent darf den ordnungsgemäßen Serverbetrieb sowie den Betrieb des gegneri-schen Agenten nicht beeinträchtigen/beeinflussen.
+* Der Agent soll auf den Plattformen Windows sowie Mac OS laufen 
+
+### 10. Nichtfunktionale Anforderungen
+### 10.1. Software 
+* Betriebssystem Windows (ab Windows 7) oder Mac OS (ab Mac OS X)
+* Laufzeitumgebung ab Java SE 7 (dementsprechend mit laufendem JavaFx-Framework)
+* Datenbank HSQLDB (Version 2.3.4)
+* Eclipse Neon
+### 10.2. Hardware
+*Herkömmlicher PC (z.B. Pentium 2 266 MHz oder schnellerer Prozessor mit einem physikalischen RAM von mindestens 128 MB)
+* Maus & Tastatur 
+* Monitor 
+### 10.3. Orgware
+* Netzwerkverbindung, damit über die Pusher- oder die Datei-Schnittstelle mit dem Server interagiert werden kann.
+
+### 10.4. Produktschnittstellen
+Es existieren keine Produktschnittstellen. 
