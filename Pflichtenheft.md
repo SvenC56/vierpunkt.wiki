@@ -1,5 +1,5 @@
 # Pflichtenheft
-## Zielbestimmung
+## 1. Zielbestimmung
 Es ist ein Software-Agent zu entwickeln, der das Spiel „4 gewinnt“ autonom gegen einen
 anderen Spieler spielen kann. Die Kommunikation beider Spieler soll dabei über einen zwischengeschalteten
 Server stattfinden, mit dem beide Spieler verbunden sind.
@@ -35,7 +35,7 @@ Sätze und Züge kontinuierlich zu speichern
 * Es müssen drei Abfragevarianten implementiert werden, die eine Nachverfolgung des
 Spielverlaufs eines beliebigen Spiels ermöglichen 
 
-### 1.2. Wunschkriterien
+### 1.2 Wunschkriterien
 * Der Spielzug des Agenten muss in einer manuell einzustellenden Zugzeit errechnet
 und dem Server übermittelt werden, um dem Timeout des Servers zu entgehen
 * Es kann mehr als ein Satz eines Spiels gespielt werden
@@ -46,8 +46,25 @@ autonom das Spiel spielt
 kann der Agent ein nachträgliches Editieren von Ergebnissen ermöglichen. Dies geschieht,
 indem alle eigenen und gelesenen Züge bis zum Abbruch automatisch gespeichert
 werden, das Spiel allerdings fortgeführt werden kann.
-### 1.3. Abgrenzungskriterien
+### 1.3 Abgrenzungskriterien
 * Das Spiel ist vorerst nur in deutscher Sprache erhältlich
 * Eine Steuerung über die Konsole ist nicht vorgesehen
 * Die Kommunikation zwischen beiden Mitspielern findet nicht direkt, sondern immer
 nur über den Server statt 
+### 2. Produkteinsatz
+Das Produkt dient zum autonomen Spiel des Spiels „4 gewinnt“ gegen andere Mitspieler. 
+### 2.1. Anwendungsbereich
+Die Anwendung soll im Rahmen eines Turniers gegen Anwendungen anderer Entwickler im
+Spiel „4 gewinnt“ antreten. Sie wird auf einem Rechner im Computerlabor der DHBW Mannheim
+installiert. Eine kommerzielle Verwendung ist vorerst nicht vorgesehen.
+### 2.2. Zielgruppen
+Zielgruppe der Anwendung sind der Dozent sowie die Studenten des Kurses WWI14SCA.
+Dem Dozenten soll es dabei möglich sein die Anwendung eigenständig zu bedienen sowie zu
+installieren, um die Anwendung bewerten zu können.
+Unerfahrene Benutzer erhalten über eine mitgelieferte Dokumentation, die eine Übersicht
+über den Aufbau sowie die Pflege der Anwendung liefert sowie einer Benutzeranleitung die
+Möglichkeit, die Anwendung zu bedienen.
+### 2.3. Betriebsbedingungen
+Die Anwendung soll auf jedem beliebigen Desktoprechner des Computerlabors der DHBW
+Mannheim lauffähig sein. Voraussetzung ist dabei, dass sie entsprechend der mitgelieferten
+Importanleitung installiert wurde. 
