@@ -106,3 +106,60 @@ Es ist anzumerken, dass der Server bereits implementiert wurde und über eine de
 * Auslösendes Ereignis:		User gibt an, welches vergangene Spiel er nachverfolgen will
 * Beschreibung: 		User gibt ein, welches Spiel er nachverfolgen will, Suche in der Datenbank, Datenbankabfrage wird auf der graphischen Oberfläche dargestellt  
 
+/F130/
+* Geschäftsprozess: 		Thema der graphischen Oberfläche ändern
+* Vorbedingung: 		Der Agent wurde geöffnet 
+* Nachbedingung Erfolg: 	Die graphische Oberfläche wird angepasst  
+* Nachbedingung Fehlschlag:	die graphische Oberfläche ändert sich nicht 
+* Akteure:			User, graphische Oberfläche, Agent 
+* Auslösendes Ereignis:		User gibt an, welches graphische Thema er sehen möchte
+* Beschreibung: 	User gibt ein, welche Oberfläche er sehen möchte, Spielfeld sowie Spielsteine werden entsprechend angepasst 
+
+### 4.2. Agentfunktionen 
+/F200/
+* Geschäftsprozess: 		Spielzug generieren 
+* Vorbedingung: 		Spiel ist gestartet (/F110/), Agent ist an der Reihe, Gegnerischer Zug wurde empfangen (/F220/) 
+* Nachbedingung Erfolg: 	Zug ist berechnet und wird dem Server mitgeteilt (/F210/) 
+* Nachbedingung Fehlschlag:	Time-Out durch den Server 
+* Akteure:			Agent
+* Auslösendes Ereignis:		Zugfreigabe durch den Server 
+* Beschreibung: 		Auf Basis der implementierten Logik und vorheriger Züge wird neuer möglicher Spielzug generiert 
+
+/F210/
+* Geschäftsprozess: 		Zug mitteilen
+* Vorbedingung: 		Der Spielzug wurde berechnet (/F200/) 
+* Nachbedingung Erfolg: 	Warten auf die Antwort des Servers, Speicherung der Daten 
+				
+(/F230/) 
+* Nachbedingung Fehlschlag:	Time-Out durch den Server 
+* Akteure:			Agent
+* Auslösendes Ereignis:		Zug wurde generiert (/F200/) 
+* Beschreibung: 		Auf Basis der entsprechenden Schnittstelle wird die Information über den nächsten Zug an den Server übermittelt  
+
+/F220/
+* Geschäftsprozess: 		Zug empfangen
+* Vorbedingung: 		Der Gegner hat gezogen 
+* Nachbedingung Erfolg: 	Der nächste Zug kann berechnet werden (/F200/) 
+* Nachbedingung Fehlschlag:	Time-Out durch den Server 
+* Akteure:			Agent, Server
+* Auslösendes Ereignis:		Server sendet über entsprechende Schnittstelle den gegnerischen Zug  
+* Beschreibung: 		Je nach Schnittstelle wird der Zug des Gegners ausgelesen
+
+/F230/
+* Geschäftsprozess: 		Daten speichern
+* Vorbedingung: 		Zug an Server übermittelt (/F210/) 
+* Nachbedingung Erfolg: 	Daten werden in der HSQLDB abgelegt 
+* Nachbedingung Fehlschlag:	Daten können nicht gespeichert werden  
+* Akteure:			Agent, Datenbank
+* Auslösendes Ereignis:		Agent sendet Zug an den Server und ist nicht an der Reihe 
+* Beschreibung: 		Daten des Spiels werden in der Datenbank abgelegt 
+ 
+/F240/
+* Geschäftsprozess: 		Spielzüge graphisch anzeigen
+* Vorbedingung: 		Zug an Server übermittelt (/F210/) bzw. gegnerischen Zug empfangen (/F220/) bzw. Daten werden angezeigt (/F120/)
+* Nachbedingung Erfolg: 	Spielsteine werden in der graphischen Oberfläche angezeigt 
+* Nachbedingung Fehlschlag:	Spielsteine werden nicht korrekt positioniert 
+* Akteure:			Agent, graphische Oberfläche, Datenbank
+* Auslösendes Ereignis:		Agent sendet Zug an den Server bzw. Agent empfängt gegnerischen Zug durch den Server oder Daten eines vergangenen Spiels werden aufgerufen   
+* Beschreibung: 		Spielsteine werden an der korrekten Position im graphischen 
+				Spielfeld angezeigt 
