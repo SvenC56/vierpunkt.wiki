@@ -2,7 +2,7 @@
 ## 1. Einleitung
 Es handelt sich hierbei um eine Anleitung zum rechnerübergreifenden Transfer des Java-Projektes VierPunkt der Gruppe VIER. 
 
-## 2. 
+## 2. Systemvoraussetzungen:  
 * Betriebssystem: ab Microsoft Windows 7
 * Browser: Internet Explorer, Firefox Mozilla, Google Chrome
 * Entwicklungsumgebung: Eclipse SDK, Version: 4.6.1
