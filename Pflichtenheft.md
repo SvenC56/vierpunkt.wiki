@@ -6,7 +6,7 @@ Server stattfinden, mit dem beide Spieler verbunden sind.
 Die Spielzüge des Agenten sowie des Gegners sollen über ein graphisches Spielfeld nachverfolgt
 werden können. Spielzüge sowie Punkte sollen automatisch in einer Datenbank abgelegt
 werden und können durch den User beliebig aufgerufen und angezeigt werden. 
-### Musskriterien 
+### 1.1 Musskriterien 
 ### Agent:
 * Der Agent muss eigenständig ohne Userinteraktion das Spiel „4 gewinnt“ spielen
 können
@@ -34,3 +34,20 @@ das Spielfeld anzeigt
 Sätze und Züge kontinuierlich zu speichern
 * Es müssen drei Abfragevarianten implementiert werden, die eine Nachverfolgung des
 Spielverlaufs eines beliebigen Spiels ermöglichen 
+
+### 1.2. Wunschkriterien
+* Der Spielzug des Agenten muss in einer manuell einzustellenden Zugzeit errechnet
+und dem Server übermittelt werden, um dem Timeout des Servers zu entgehen
+* Es kann mehr als ein Satz eines Spiels gespielt werden
+* Es kann ausgewählt werden, ob der User manuell gegen einen Gegner oder der Agent
+autonom das Spiel spielt
+* Der Agent erkennt eigenständig, wer der Gewinner ist
+* Bei einem vorzeitigen Beenden des Servers, das zu einem abgebrochenen Satz führt,
+kann der Agent ein nachträgliches Editieren von Ergebnissen ermöglichen. Dies geschieht,
+indem alle eigenen und gelesenen Züge bis zum Abbruch automatisch gespeichert
+werden, das Spiel allerdings fortgeführt werden kann.
+### 1.3. Abgrenzungskriterien
+* Das Spiel ist vorerst nur in deutscher Sprache erhältlich
+* Eine Steuerung über die Konsole ist nicht vorgesehen
+* Die Kommunikation zwischen beiden Mitspielern findet nicht direkt, sondern immer
+nur über den Server statt 
